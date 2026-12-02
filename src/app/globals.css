@@ -59,15 +59,15 @@ button { cursor: pointer; }
 .hero-object::after { content: ""; position: absolute; top: -90px; left: 69px; width: 24px; height: 30px; border-radius: 50%; background: #f0cfb6; }
 .hero-object-handle { position: absolute; top: 11%; left: 44%; width: 15px; height: 175px; border: 6px solid #353c33; border-bottom: 0; border-radius: 99px 99px 0 0; transform: rotate(11deg); opacity: .9; }
 .hero-visual { background: transparent; border: 0; box-shadow: none; }
-.hero-visual > .hero-orb, .hero-visual > .hero-object { inset: 0; top: 0; left: 0; width: 100%; height: 100%; border-radius: 0; filter: none; background-color: transparent; background-repeat: no-repeat; background-position: center; background-size: contain; box-shadow: none; transform: translateX(110%); animation: hero-bundle-slide 18s infinite; will-change: transform, opacity; }
+.hero-visual > .hero-orb, .hero-visual > .hero-object, .hero-visual > .hero-object-handle { inset: 0; top: 0; left: 0; width: 100%; height: 100%; border-radius: 0; border: 0; filter: none; background-color: transparent; background-repeat: no-repeat; background-position: center; background-size: contain; box-shadow: none; transform: translateX(110%); animation: hero-bundle-slide 24s infinite; will-change: transform, opacity; }
 .hero-visual > .orb-one { background-image: url('/hero/vibrant-kitchen-prep-bundle.png'); animation-delay: 0s; z-index: 1; }
 .hero-visual > .orb-two { background-image: url('/hero/luxury-beauty-care-bundle.png'); animation-delay: 6s; z-index: 2; }
 .hero-visual > .hero-object { background-image: url('/hero/modern-electric-cleaning-kit.png'); animation-delay: 12s; z-index: 3; }
+.hero-visual > .hero-object-handle { display: block; background-image: url('/hero/premium-mens-grooming-essentials.png'); animation-delay: 18s; z-index: 4; }
 .hero-visual > .hero-object::before, .hero-visual > .hero-object::after { display: none; }
-.hero-visual > .hero-object-handle { display: none; }
 .hero-image-loop { display: none; }
 @keyframes hero-bundle-slide { 0%, 3% { opacity: 0; transform: translateX(110%); } 10%, 29% { opacity: 1; transform: translateX(0); } 36%, 39% { opacity: 1; transform: translateX(-110%); } 40%, 100% { opacity: 0; transform: translateX(-110%); } }
-@media (prefers-reduced-motion: reduce) { .hero-visual > .hero-orb, .hero-visual > .hero-object { animation: none; opacity: 0; transform: none; } .hero-visual > .orb-one { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .hero-visual > .hero-orb, .hero-visual > .hero-object, .hero-visual > .hero-object-handle { animation: none; opacity: 0; transform: none; } .hero-visual > .orb-one { opacity: 1; } }
 .home-section { padding: 115px 0 0; }
 .section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; margin-bottom: 38px; }
 .section-heading h2 { margin: 10px 0 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(32px, 4vw, 50px); font-weight: 400; letter-spacing: -.055em; line-height: 1; }
