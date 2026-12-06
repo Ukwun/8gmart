@@ -73,6 +73,10 @@ button { cursor: pointer; }
 @keyframes hero-product-slide { 0%, 3% { opacity: 0; transform: translateX(110%); } 8%, 9% { opacity: 1; transform: translateX(0); } 12%, 13% { opacity: 1; transform: translateX(-110%); } 14%, 100% { opacity: 0; transform: translateX(-110%); } }
 @media (prefers-reduced-motion: reduce) { .hero-product { animation: none; opacity: 0; transform: none; } .hero-product-boards { opacity: 1; } }
 .home-section { padding: 115px 0 0; }
+.brand-statement { max-width: 760px; padding-top: 120px; text-align: center; }
+.brand-statement h2 { margin: 15px 0 20px; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(38px, 5vw, 64px); font-weight: 400; letter-spacing: -.06em; line-height: 1; }
+.brand-statement h2 em { color: var(--clay); font-style: italic; }
+.brand-statement p { max-width: 510px; margin: 0 auto 25px; color: var(--muted); font-size: 14px; line-height: 1.8; }
 .section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; margin-bottom: 38px; }
 .section-heading h2 { margin: 10px 0 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(32px, 4vw, 50px); font-weight: 400; letter-spacing: -.055em; line-height: 1; }
 .section-heading p { max-width: 405px; margin: 14px 0 0; color: var(--muted); font-size: 13px; line-height: 1.7; }

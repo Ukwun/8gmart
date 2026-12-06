@@ -1,5 +1,5 @@
-import { HomePage } from "@/components/storefront";
+import { ConversionHomePage } from "@/components/storefront";
 
 export default function Home() {
-  return <HomePage />;
+  return <ConversionHomePage />;
 }

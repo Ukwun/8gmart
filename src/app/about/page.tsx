@@ -1,2 +1,2 @@
-import { InfoPage } from "@/components/storefront";
-export default function AboutRoute() { return <InfoPage type="about" />; }
+import { ConversionInfoPage } from "@/components/storefront";
+export default function AboutRoute() { return <ConversionInfoPage type="about" />; }
