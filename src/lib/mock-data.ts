@@ -148,6 +148,31 @@ export const products: Product[] = [
     badge: "Planned item",
     details: ["Product specifications to be confirmed", "Price and availability to be confirmed", "Illustrative storefront content only"],
   } as Product)),
+  ...[
+    ["electric-food-chopper", "Electric Mini Food Chopper"],
+    ["food-containers", "Plastic Food Storage Containers"],
+    ["vegetable-slicer", "Mandoline Vegetable Slicer"],
+    ["cutting-boards", "Wooden Kitchen Cutting Boards"],
+    ["knife-block", "Kitchen Knife Block Set"],
+    ["kitchen-knives", "Chef Knife Set"],
+    ["kitchen-scissors", "Kitchen scissors"],
+    ["cooking-utensils", "Black Silicone Kitchen Utensils"],
+    ["measuring-cups", "Colorful Measuring Cups and Spoons"],
+    ["kitchen-whisk", "Kitchen Balloon Whisk"],
+    ["vegetable-grater", "Vegetable grater"],
+  ].map(([id, name]) => ({
+    id: `planned-${id}`,
+    slug: `planned-${id}`,
+    name,
+    category: "Kitchen Preparation",
+    categorySlug: "kitchen-preparation",
+    description: "Planned catalogue item. Product details, pricing and availability will be confirmed before launch.",
+    price: 0,
+    availability: "Available on request" as ProductAvailability,
+    kind: "kitchen" as const,
+    badge: "Planned item",
+    details: ["Product specifications to be confirmed", "Price and availability to be confirmed", "Illustrative storefront content only"],
+  } as Product)),
 ];
 
 export const getProduct = (slug: string) => products.find((product) => product.slug === slug);
