@@ -37,6 +37,11 @@ export function ProductArtwork({ product, large = false }: { product: Product; l
     "sample-mini-chopper": { src: "/catalogue/kitchen-knife-block-set.png", alt: "Kitchen knife block set" },
     "sample-sculpting-edit": { src: "/catalogue/womens-waist-trainer.png", alt: "Women's waist trainer shapewear" },
     "sample-discovery-item": { src: "/catalogue/aftershave-balm.png", alt: "Blue aftershave balm jar" },
+    "planned-electric-spin-scrubber": { src: "/catalogue/electric-cleaning-scrubber.png", alt: "Electric spin scrubber" },
+    "planned-detailing-brush": { src: "/catalogue/small-cleaning-detail-brush.png", alt: "Detailing brush" },
+    "planned-waist-trainer": { src: "/catalogue/womens-waist-trainer.png", alt: "Waist trainer" },
+    "planned-satin-hair-scrunchies": { src: "/catalogue/beauty-scrunchies.png", alt: "Satin hair scrunchies" },
+    "planned-cosmetic-cream-jar": { src: "/catalogue/aftershave-balm.png", alt: "Cosmetic cream jar" },
   };
   const image = imageByProduct[product.id];
   return <div className={`product-art product-art-${product.kind}${large ? " product-art-large" : ""}`} aria-label={image?.alt ?? `Studio placeholder artwork for ${product.name}`}>
