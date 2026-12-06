@@ -28,7 +28,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
 export function useCart() { const value = useContext(CartContext); if (!value) throw new Error("useCart must be used within CartProvider"); return value; }
 
-export function ProductArtwork({ product, large = false }: { product: Product; large?: boolean }) {
+export function ProductArtwork({ product, large = false, imageOverride }: { product: Product; large?: boolean; imageOverride?: { src: string; alt: string } }) {
   const imageByProduct: Record<string, { src: string; alt: string }> = {
     "sample-scrubber-kit": { src: "/hero/modern-electric-cleaning-kit.png", alt: "Modern electric cleaning kit" },
     "sample-chopper-kit": { src: "/hero/vibrant-kitchen-prep-bundle.png", alt: "Vibrant kitchen preparation bundle" },
@@ -48,7 +48,7 @@ export function ProductArtwork({ product, large = false }: { product: Product; l
     "planned-electric-hair-trimmer": { src: "/catalogue/mens-trimmer.png", alt: "Professional cordless hair trimmer" },
     "planned-aftershave-balm": { src: "/catalogue/aftershave-balm.png", alt: "Aftershave balm cosmetic jar" },
   };
-  const image = imageByProduct[product.id];
+  const image = imageOverride ?? imageByProduct[product.id];
   return <div className={`product-art product-art-${product.kind}${large ? " product-art-large" : ""}`} aria-label={image?.alt ?? `Studio placeholder artwork for ${product.name}`}>
     {image ? <><span className="product-art-image" role="img" aria-label={image.alt} style={{ backgroundImage: `url("${image.src}")` }} /></> : <><span className="art-orbit" /><span className="art-object" /><span className="art-object-detail" /><span className="art-caption">8G / studio sample</span></>}
   </div>;
@@ -76,7 +76,7 @@ export function ProductCard({ product }: { product: Product }) { const { add } =
 
 export function ProductGrid({ items = products }: { items?: Product[] }) { const { products: liveProducts } = useCatalogue(); const selected = selectCatalogueItems(items, liveProducts); return <div className="product-grid">{selected.map((product) => <ProductCard key={product.id} product={product} />)}</div>; }
 
-export function CategoryCard({ category }: { category: (typeof categories)[number] }) { const sample = products.find((product) => product.categorySlug === category.slug); return <Link className={`category-card category-card-${category.kind}`} href={category.slug === "mens-grooming" ? "/about" : `/category/${category.slug}`}><div className="category-art"><span className="category-number">0{categories.indexOf(category) + 1}</span>{sample && <ProductArtwork product={sample} />}<span className="category-arrow"><ArrowUpRightIcon size={19} /></span></div><div className="category-copy"><span className="eyebrow">{category.eyebrow}</span><h3>{category.name}</h3><p>{category.description}</p></div></Link>; }
+export function CategoryCard({ category }: { category: (typeof categories)[number] }) { const sample = products.find((product) => product.categorySlug === category.slug); const categoryImage = { "beauty-shapewear": { src: "/hero/luxury-beauty-care-bundle.png", alt: "Luxury beauty care bundle collection" }, "mens-grooming": { src: "/hero/premium-mens-grooming-essentials.png", alt: "Premium men's grooming essentials set" } }[category.slug as "beauty-shapewear" | "mens-grooming"]; return <Link className={`category-card category-card-${category.kind}`} href={`/category/${category.slug}`}><div className="category-art"><span className="category-number">0{categories.indexOf(category) + 1}</span>{sample && <ProductArtwork product={sample} imageOverride={categoryImage} />}<span className="category-arrow"><ArrowUpRightIcon size={19} /></span></div><div className="category-copy"><span className="eyebrow">{category.eyebrow}</span><h3>{category.name}</h3><p>{category.description}</p></div></Link>; }
 
 export function TrustStrip() { return <div className="trust-strip"><div className="trust-item"><TruckIcon /><div><strong>Nationwide delivery</strong><span>From Abuja to your door</span></div></div><div className="trust-item"><ShieldIcon /><div><strong>Thoughtful sourcing</strong><span>Clear, considered product details</span></div></div><div className="trust-item"><SparkleIcon /><div><strong>Made for real life</strong><span>Useful finds, beautifully edited</span></div></div></div>; }
 
