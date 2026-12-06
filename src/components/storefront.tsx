@@ -45,6 +45,8 @@ export function ProductArtwork({ product, large = false }: { product: Product; l
     "planned-vegetable-slicer": { src: "/catalogue/professional-mandoline-slicer.png", alt: "Mandoline vegetable slicer" },
     "planned-cutting-boards": { src: "/catalogue/wooden-kitchen-cutting-boards.png", alt: "Wooden kitchen cutting boards" },
     "planned-knife-block": { src: "/catalogue/kitchen-knife-block-set.png", alt: "Kitchen knife block set" },
+    "planned-electric-hair-trimmer": { src: "/catalogue/mens-trimmer.png", alt: "Professional cordless hair trimmer" },
+    "planned-aftershave-balm": { src: "/catalogue/aftershave-balm.png", alt: "Aftershave balm cosmetic jar" },
   };
   const image = imageByProduct[product.id];
   return <div className={`product-art product-art-${product.kind}${large ? " product-art-large" : ""}`} aria-label={image?.alt ?? `Studio placeholder artwork for ${product.name}`}>

@@ -173,6 +173,32 @@ export const products: Product[] = [
     badge: "Planned item",
     details: ["Product specifications to be confirmed", "Price and availability to be confirmed", "Illustrative storefront content only"],
   } as Product)),
+  ...[
+    ["electric-hair-trimmer", "Professional Cordless Hair Trimmer"],
+    ["men-body-wash", "Men Body Wash Bottle"],
+    ["men-face-wash", "Men Facial Cleanser Tube"],
+    ["men-deodorant", "Men Deodorant"],
+    ["styling-cream", "Hair Styling Cream Jar"],
+    ["aftershave-balm", "Aftershave Balm Cosmetic Jar"],
+    ["toiletry-bag", "Men's Black Travel Toiletry Bag"],
+    ["shaving-razor", "Men's Safety Razor"],
+    ["shaving-brush", "Men's Shaving Brush"],
+    ["men-hair-comb", "Men's Hair Comb"],
+    ["nail-clippers", "Stainless Steel Nail Clippers"],
+    ["mens-towels", "Towels"],
+  ].map(([id, name]) => ({
+    id: `planned-${id}`,
+    slug: `planned-${id}`,
+    name,
+    category: "Men's Grooming",
+    categorySlug: "mens-grooming",
+    description: "Planned catalogue item. Product details, pricing and availability will be confirmed before launch.",
+    price: 0,
+    availability: "Available on request" as ProductAvailability,
+    kind: "imported" as const,
+    badge: "Planned item",
+    details: ["Product specifications to be confirmed", "Price and availability to be confirmed", "Illustrative storefront content only"],
+  } as Product)),
 ];
 
 export const getProduct = (slug: string) => products.find((product) => product.slug === slug);
