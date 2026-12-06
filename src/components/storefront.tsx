@@ -33,7 +33,7 @@ export function ProductArtwork({ product, large = false, imageOverride }: { prod
     "sample-scrubber-kit": { src: "/hero/modern-electric-cleaning-kit.png", alt: "Modern electric cleaning kit" },
     "sample-chopper-kit": { src: "/hero/vibrant-kitchen-prep-bundle.png", alt: "Vibrant kitchen preparation bundle" },
     "sample-beauty-edit": { src: "/catalogue/beauty-scrunchies.png", alt: "Red satin hair scrunchies" },
-    "sample-spin-scrubber": { src: "/catalogue/small-cleaning-detail-brush.png", alt: "Small cleaning detail brush" },
+    "sample-spin-scrubber": { src: "/products/white-electric-spin-scrubber-square.jpg", alt: "White electric spin scrubber" },
     "sample-mini-chopper": { src: "/catalogue/kitchen-knife-block-set.png", alt: "Kitchen knife block set" },
     "sample-sculpting-edit": { src: "/catalogue/womens-waist-trainer.png", alt: "Women's waist trainer shapewear" },
     "sample-discovery-item": { src: "/catalogue/aftershave-balm.png", alt: "Blue aftershave balm jar" },
