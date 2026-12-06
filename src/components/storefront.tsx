@@ -30,8 +30,8 @@ export function useCart() { const value = useContext(CartContext); if (!value) t
 
 export function ProductArtwork({ product, large = false }: { product: Product; large?: boolean }) {
   const imageByProduct: Record<string, { src: string; alt: string }> = {
-    "sample-scrubber-kit": { src: "/catalogue/electric-cleaning-scrubber.png", alt: "Electric cleaning scrubber and brush attachments" },
-    "sample-chopper-kit": { src: "/catalogue/professional-mandoline-slicer.png", alt: "Professional mandoline vegetable slicer" },
+    "sample-scrubber-kit": { src: "/hero/modern-electric-cleaning-kit.png", alt: "Modern electric cleaning kit" },
+    "sample-chopper-kit": { src: "/hero/vibrant-kitchen-prep-bundle.png", alt: "Vibrant kitchen preparation bundle" },
     "sample-beauty-edit": { src: "/catalogue/beauty-scrunchies.png", alt: "Red satin hair scrunchies" },
     "sample-spin-scrubber": { src: "/catalogue/small-cleaning-detail-brush.png", alt: "Small cleaning detail brush" },
     "sample-mini-chopper": { src: "/catalogue/kitchen-knife-block-set.png", alt: "Kitchen knife block set" },
