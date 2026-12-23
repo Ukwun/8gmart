@@ -1,0 +1,5 @@
+import { NextResponse } from "next/server";
+import { unifiedSearch } from "@/lib/server/search/service";
+import type { SearchProductType, SearchSort } from "@/lib/server/search/types";
+
+export async function GET(request: Request) { const url = new URL(request.url); const number = (name: string) => { const value = Number(url.searchParams.get(name)); return Number.isFinite(value) ? value : undefined; }; const productType = url.searchParams.get("productType") as SearchProductType | null; return NextResponse.json(await unifiedSearch({ query: url.searchParams.get("q") ?? "", page: number("page"), pageSize: number("pageSize"), allowDiscovery: url.searchParams.get("discover") !== "false", filters: { category: url.searchParams.get("category") ?? undefined, availability: url.searchParams.get("availability") ?? undefined, productType: productType === "PRODUCT" || productType === "BUNDLE" || productType === "DISCOVERY" ? productType : undefined, minPriceKobo: number("minPriceKobo"), maxPriceKobo: number("maxPriceKobo"), sort: (url.searchParams.get("sort") as SearchSort | null) ?? "relevance" } })); }

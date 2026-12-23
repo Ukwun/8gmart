@@ -1,0 +1,5 @@
+import { NextResponse } from "next/server";
+import { getAdminApiContext } from "@/lib/server/admin-api";
+import { createProcurementTasks } from "@/lib/server/procurement";
+import { ProcurementError } from "@/lib/server/procurement/errors";
+export async function POST(request: Request) { const context = await getAdminApiContext(["owner", "admin", "operations"]); if (!context) return NextResponse.json({ error: "Administrator authorization required." }, { status: 403 }); try { const body = await request.json() as { orderId?: string; idempotencyKey?: string }; if (!body.orderId || !body.idempotencyKey) throw new ProcurementError("IDEMPOTENCY_REQUIRED", "Order ID and idempotency key are required."); return NextResponse.json(await createProcurementTasks(body.orderId, context.user.uid, body.idempotencyKey), { status: 201 }); } catch (error) { if (error instanceof ProcurementError) return NextResponse.json({ error: error.message, code: error.code }, { status: error.status }); return NextResponse.json({ error: "Unable to create procurement tasks." }, { status: 500 }); } }

@@ -11,6 +11,7 @@ export type Product = {
   availability: ProductAvailability;
   kind: "cleaning" | "kitchen" | "beauty" | "bundle" | "imported";
   badge?: string;
+  image?: { src: string; alt: string };
   isBundle?: boolean;
   details: string[];
 };

@@ -21,4 +21,8 @@ export const collections = {
   customers: "customers",
   customerAddresses: "customerAddresses",
   auditLogs: "auditLogs",
+  checkoutQuotes: "checkoutQuotes",
+  procurementTasks: "procurementTasks",
+  shipmentEvents: "shipmentEvents",
+  landedCostAllocations: "landedCostAllocations",
 } as const;

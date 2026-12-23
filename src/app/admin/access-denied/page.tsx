@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function AdminAccessDeniedPage() { return <main className="admin-denied"><span className="admin-kicker">8G MART / PRIVATE AREA</span><h1>Access is not enabled for this account.</h1><p>Sign in with the approved admin account, then ask an owner to activate its Firebase admin record.</p><Link className="button button-dark" href="/account/login">Return to sign in</Link></main>; }

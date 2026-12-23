@@ -1,0 +1,5 @@
+import { NextResponse } from "next/server";
+import { getAdminRole, getServerUser } from "@/lib/server/authorization";
+import { importApprovedDiscovery } from "@/lib/server/search/service";
+
+export async function POST(request: Request) { const user = await getServerUser(); if (!user) return NextResponse.json({ error: "Authentication required." }, { status: 401 }); const role = await getAdminRole(user.uid); if (!role || !["owner", "admin", "operations"].includes(role)) return NextResponse.json({ error: "Administrator authorization required." }, { status: 403 }); try { const body = await request.json() as { discoveryId?: string }; if (!body.discoveryId) return NextResponse.json({ error: "Discovery result is required." }, { status: 400 }); return NextResponse.json({ productId: await importApprovedDiscovery(body.discoveryId, user.uid), status: "DRAFT" }, { status: 201 }); } catch (error) { return NextResponse.json({ error: error instanceof Error ? error.message : "Unable to import discovery." }, { status: 400 }); } }

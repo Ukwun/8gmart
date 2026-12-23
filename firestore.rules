@@ -43,6 +43,9 @@ service cloud.firestore {
     match /supplierPriceSnapshots/{id} { allow read, write: if isAdmin(); }
     match /purchaseOrders/{id} { allow read, write: if isAdmin(); }
     match /shipments/{id} { allow read, write: if isAdmin(); }
+    match /procurementTasks/{id} { allow read, write: if isAdmin(); }
+    match /shipmentEvents/{id} { allow read: if isAdmin(); allow create: if isAdmin(); allow update, delete: if false; }
+    match /landedCostAllocations/{id} { allow read, write: if isAdmin(); }
     match /inventory/{id} { allow read, write: if isAdmin(); }
     match /stockMovements/{id} { allow read: if isAdmin(); allow create: if isAdmin(); allow update, delete: if false; }
     match /expenses/{id} { allow read, write: if isAdmin(); }

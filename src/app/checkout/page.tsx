@@ -1,2 +1,2 @@
-import { CheckoutPage } from "@/components/storefront";
-export default function CheckoutRoute() { return <CheckoutPage />; }
+import { LiveCheckoutPage } from "@/components/live-checkout";
+export default function CheckoutRoute() { return <LiveCheckoutPage />; }

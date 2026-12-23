@@ -1,0 +1,4 @@
+import { NextResponse } from "next/server";
+import { getAdminApiContext } from "@/lib/server/admin-api";
+import { approveMockPurchaseOrder } from "@/lib/server/procurement";
+export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) { const context = await getAdminApiContext(["owner", "admin", "operations"]); if (!context) return NextResponse.json({ error: "Administrator authorization required." }, { status: 403 }); const body = await request.json() as { idempotencyKey?: string }; if (!body.idempotencyKey) return NextResponse.json({ error: "Idempotency key is required." }, { status: 400 }); try { return NextResponse.json(await approveMockPurchaseOrder((await params).id, context.user.uid, body.idempotencyKey)); } catch (error) { return NextResponse.json({ error: error instanceof Error ? error.message : "Unable to approve purchase order." }, { status: 400 }); } }
