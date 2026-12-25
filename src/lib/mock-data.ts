@@ -7,7 +7,7 @@ export type Product = {
   category: string;
   categorySlug: string;
   description: string;
-  price: number;
+  price: number | null;
   availability: ProductAvailability;
   kind: "cleaning" | "kitchen" | "beauty" | "bundle" | "imported";
   badge?: string;
@@ -205,5 +205,5 @@ export const products: Product[] = [
 export const getProduct = (slug: string) => products.find((product) => product.slug === slug);
 export const getCategory = (slug: string) => categories.find((category) => category.slug === slug);
 
-export const formatNaira = (amount: number) =>
-  amount === 0 ? "Price to be confirmed" : new Intl.NumberFormat("en-NG", { style: "currency", currency: "NGN", maximumFractionDigits: 0 }).format(amount);
+export const formatNaira = (amount: number | null) =>
+  amount === null || amount === 0 ? "Price to be confirmed" : new Intl.NumberFormat("en-NG", { style: "currency", currency: "NGN", maximumFractionDigits: 0 }).format(amount);

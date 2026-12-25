@@ -7,8 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "tsx --test src/lib/server/suppliers/supplier-framework.test.ts",
-    "seed:dev": "node --env-file=.env.local scripts/seed-dev.mjs"
+    "test": "tsx --test src/lib/server/suppliers/supplier-framework.test.ts src/lib/catalogue-spec.test.ts",
+    "seed:dev": "node --env-file=.env.local scripts/seed-dev.mjs",
+    "seed:catalogue": "tsx --env-file=.env.local scripts/seed-catalogue.ts"
   },
   "dependencies": {
     "firebase": "^13.4.0",
