@@ -67,7 +67,7 @@ export function CatalogueProvider({ children }: { children: React.ReactNode }) {
 
 export function useCatalogue() { return useContext(CatalogueContext); }
 export function selectCatalogueItems(items: Product[], liveProducts: Product[]) {
-  if (!liveProducts.length) return [];
+  if (!liveProducts.length) return items;
   if (items.length === mockProducts.length) return liveProducts;
   if (items.length > 0 && items.every((item) => item.categorySlug === items[0].categorySlug)) return liveProducts.filter((item) => item.categorySlug === items[0].categorySlug);
   const bySlug = new Map(liveProducts.map((item) => [item.slug, item]));
