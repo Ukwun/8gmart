@@ -56,6 +56,22 @@ export function ProductArtwork({ product, large = false, imageOverride }: { prod
   </div>;
 }
 
+function FavoriteButton({ productId }: { productId: string }) {
+  const [saved, setSaved] = useState(() => {
+    if (typeof window === "undefined") return false;
+    try { return (JSON.parse(window.localStorage.getItem("8gmart-favourites") ?? "[]") as string[]).includes(productId); } catch { return false; }
+  });
+  function toggle(event: React.MouseEvent<HTMLButtonElement>) {
+    event.preventDefault();
+    event.stopPropagation();
+    const current = (() => { try { return JSON.parse(window.localStorage.getItem("8gmart-favourites") ?? "[]") as string[]; } catch { return []; } })();
+    const next = current.includes(productId) ? current.filter((id) => id !== productId) : [...current, productId];
+    window.localStorage.setItem("8gmart-favourites", JSON.stringify(next));
+    setSaved(next.includes(productId));
+  }
+  return <button type="button" className={`product-favourite${saved ? " is-saved" : ""}`} onClick={toggle} aria-label={saved ? "Remove from favourites" : "Add to favourites"} aria-pressed={saved}><HeartIcon size={17} /></button>;
+}
+
 export function AnnouncementBar() { return <div className="announcement"><div className="container announcement-inner"><span>Thoughtful finds for everyday living</span><span className="announcement-dot" /><span>Discover something that makes your day easier</span><Link href="/about">Discover 8G Mart <ArrowUpRightIcon size={14} /></Link></div></div>; }
 
 export function NewsletterForm({ compact = false }: { compact?: boolean }) { const [joined, setJoined] = useState(false); return joined ? <span className="newsletter-confirmation"><CheckIcon size={15} /> You’re on the list</span> : <form className={compact ? "footer-newsletter" : "newsletter-form"} onSubmit={(event) => { event.preventDefault(); setJoined(true); }}><input type="email" placeholder="Enter your email address" aria-label="Enter your email address" required /><button className={compact ? "" : "button button-dark"} type="submit">{compact ? <ArrowRightIcon size={17} /> : <>Keep me updated <ArrowRightIcon size={17} /></>}</button></form>; }
@@ -74,7 +90,7 @@ export function MockBanner() { return null; }
 
 export function SectionHeading({ eyebrow, title, copy, link }: { eyebrow: string; title: string; copy?: string; link?: { label: string; href: string } }) { return <div className="section-heading"><div><span className="eyebrow">{eyebrow}</span><h2>{title}</h2>{copy && <p>{copy}</p>}</div>{link && <Link className="text-link" href={link.href}>{link.label}<ArrowRightIcon size={17} /></Link>}</div>; }
 
-export function ProductCard({ product }: { product: Product }) { const { add } = useCart(); const purchasable = product.price !== null; return <article className="product-card"><Link href={`/products/${product.slug}`} className="product-card-image"><ProductArtwork product={product} />{product.badge && <span className="product-badge">{product.badge}</span>}<span className="product-favourite"><HeartIcon size={17} /></span></Link><div className="product-card-body"><div className="product-card-meta"><span>{product.category}</span><span>{product.availability}</span></div><Link href={`/products/${product.slug}`}><h3>{product.name}</h3></Link><div className="product-card-bottom"><span className="product-price">{formatNaira(product.price)}</span><button className="add-button" disabled={!purchasable} onClick={() => { if (purchasable) add(product.id); }} aria-label={purchasable ? `Add ${product.name} to bag` : `${product.name} is awaiting price`} title={purchasable ? `Add ${product.name} to bag` : "Price and availability will be confirmed before purchase"}><PlusIcon size={16} /></button></div></div></article>; }
+export function ProductCard({ product }: { product: Product }) { const { add } = useCart(); const purchasable = product.price !== null; return <article className="product-card"><Link href={`/products/${product.slug}`} className="product-card-image"><ProductArtwork product={product} />{product.badge && <span className="product-badge">{product.badge}</span>}<FavoriteButton productId={product.id} /></Link><div className="product-card-body"><div className="product-card-meta"><span>{product.category}</span><span>{product.availability}</span></div><Link href={`/products/${product.slug}`}><h3>{product.name}</h3></Link><div className="product-card-bottom"><span className="product-price">{formatNaira(product.price)}</span><button className="add-button" disabled={!purchasable} onClick={() => { if (purchasable) add(product.id); }} aria-label={purchasable ? `Add ${product.name} to bag` : `${product.name} is awaiting price`} title={purchasable ? `Add ${product.name} to bag` : "Price and availability will be confirmed before purchase"}><PlusIcon size={16} /></button></div></div></article>; }
 
 export function ProductGrid({ items = products }: { items?: Product[] }) { const { products: liveProducts, loading, error } = useCatalogue(); const selected = selectCatalogueItems(items, liveProducts); if (loading) return <p role="status">Loading products…</p>; if (error) return <p role="alert">{error}</p>; return <div className="product-grid">{selected.map((product) => <ProductCard key={product.id} product={product} />)}</div>; }
 
