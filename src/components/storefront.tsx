@@ -2,6 +2,7 @@
 /* eslint-disable react/no-unescaped-entities */
 
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { ArrowRightIcon, ArrowUpRightIcon, BagIcon, CheckIcon, ChevronDownIcon, HeartIcon, InstagramIcon, MailIcon, MenuIcon, MinusIcon, PlusIcon, SearchIcon, ShieldIcon, SparkleIcon, TrashIcon, TruckIcon, UserIcon, XIcon } from "@/components/icons";
@@ -31,27 +32,27 @@ export function useCart() { const value = useContext(CartContext); if (!value) t
 
 export function ProductArtwork({ product, large = false, imageOverride }: { product: Product; large?: boolean; imageOverride?: { src: string; alt: string } }) {
   const imageByProduct: Record<string, { src: string; alt: string }> = {
-    "sample-scrubber-kit": { src: "/hero/modern-electric-cleaning-kit.png", alt: "Modern electric cleaning kit" },
-    "sample-chopper-kit": { src: "/hero/vibrant-kitchen-prep-bundle.png", alt: "Vibrant kitchen preparation bundle" },
-    "sample-beauty-edit": { src: "/catalogue/beauty-scrunchies.png", alt: "Red satin hair scrunchies" },
-    "sample-spin-scrubber": { src: "/products/white-electric-spin-scrubber-square.jpg", alt: "White electric spin scrubber" },
-    "sample-mini-chopper": { src: "/catalogue/kitchen-knife-block-set.png", alt: "Kitchen knife block set" },
-    "sample-sculpting-edit": { src: "/catalogue/womens-waist-trainer.png", alt: "Women's waist trainer shapewear" },
-    "sample-discovery-item": { src: "/catalogue/aftershave-balm.png", alt: "Blue aftershave balm jar" },
-    "planned-electric-spin-scrubber": { src: "/catalogue/electric-cleaning-scrubber.png", alt: "Electric spin scrubber" },
-    "planned-detailing-brush": { src: "/catalogue/small-cleaning-detail-brush.png", alt: "Detailing brush" },
-    "planned-waist-trainer": { src: "/catalogue/womens-waist-trainer.png", alt: "Waist trainer" },
-    "planned-satin-hair-scrunchies": { src: "/catalogue/beauty-scrunchies.png", alt: "Satin hair scrunchies" },
-    "planned-cosmetic-cream-jar": { src: "/catalogue/aftershave-balm.png", alt: "Cosmetic cream jar" },
-    "planned-vegetable-slicer": { src: "/catalogue/professional-mandoline-slicer.png", alt: "Mandoline vegetable slicer" },
-    "planned-cutting-boards": { src: "/catalogue/wooden-kitchen-cutting-boards.png", alt: "Wooden kitchen cutting boards" },
-    "planned-knife-block": { src: "/catalogue/kitchen-knife-block-set.png", alt: "Kitchen knife block set" },
-    "planned-electric-hair-trimmer": { src: "/catalogue/mens-trimmer.png", alt: "Professional cordless hair trimmer" },
-    "planned-aftershave-balm": { src: "/catalogue/aftershave-balm.png", alt: "Aftershave balm cosmetic jar" },
+    "sample-scrubber-kit": { src: "/hero/modern-electric-cleaning-kit.webp", alt: "Modern electric cleaning kit" },
+    "sample-chopper-kit": { src: "/hero/vibrant-kitchen-prep-bundle.webp", alt: "Vibrant kitchen preparation bundle" },
+    "sample-beauty-edit": { src: "/catalogue/beauty-scrunchies.webp", alt: "Red satin hair scrunchies" },
+    "sample-spin-scrubber": { src: "/products/white-electric-spin-scrubber-square.webp", alt: "White electric spin scrubber" },
+    "sample-mini-chopper": { src: "/catalogue/kitchen-knife-block-set.webp", alt: "Kitchen knife block set" },
+    "sample-sculpting-edit": { src: "/catalogue/womens-waist-trainer.webp", alt: "Women's waist trainer shapewear" },
+    "sample-discovery-item": { src: "/catalogue/aftershave-balm.webp", alt: "Blue aftershave balm jar" },
+    "planned-electric-spin-scrubber": { src: "/catalogue/electric-cleaning-scrubber.webp", alt: "Electric spin scrubber" },
+    "planned-detailing-brush": { src: "/catalogue/small-cleaning-detail-brush.webp", alt: "Detailing brush" },
+    "planned-waist-trainer": { src: "/catalogue/womens-waist-trainer.webp", alt: "Waist trainer" },
+    "planned-satin-hair-scrunchies": { src: "/catalogue/beauty-scrunchies.webp", alt: "Satin hair scrunchies" },
+    "planned-cosmetic-cream-jar": { src: "/catalogue/aftershave-balm.webp", alt: "Cosmetic cream jar" },
+    "planned-vegetable-slicer": { src: "/catalogue/professional-mandoline-slicer.webp", alt: "Mandoline vegetable slicer" },
+    "planned-cutting-boards": { src: "/catalogue/wooden-kitchen-cutting-boards.webp", alt: "Wooden kitchen cutting boards" },
+    "planned-knife-block": { src: "/catalogue/kitchen-knife-block-set.webp", alt: "Kitchen knife block set" },
+    "planned-electric-hair-trimmer": { src: "/catalogue/mens-trimmer.webp", alt: "Professional cordless hair trimmer" },
+    "planned-aftershave-balm": { src: "/catalogue/aftershave-balm.webp", alt: "Aftershave balm cosmetic jar" },
   };
   const image = imageOverride ?? product.image ?? imageByProduct[product.id];
   return <div className={`product-art product-art-${product.kind}${large ? " product-art-large" : ""}`} aria-label={image?.alt ?? `Illustrative artwork for ${product.name}`}>
-    {image ? <><span className="product-art-image" role="img" aria-label={image.alt} style={{ backgroundImage: `url("${image.src}")` }} /></> : <><span className="art-orbit" /><span className="art-object" /><span className="art-object-detail" /><span className="art-caption">8G / selected</span></>}
+    {image ? <Image className="product-art-image" src={image.src} alt={image.alt} fill sizes={large ? "(max-width: 650px) 100vw, 55vw" : "(max-width: 650px) 50vw, 25vw"} priority={large} /> : <><span className="art-orbit" /><span className="art-object" /><span className="art-object-detail" /><span className="art-caption">8G / selected</span></>}
   </div>;
 }
 
@@ -86,7 +87,7 @@ export function CatalogueProductRoute({ slug }: { slug: string }) {
   return <ConversionProductPage product={product} />;
 }
 
-export function CategoryCard({ category }: { category: (typeof categories)[number] }) { const sample = products.find((product) => product.categorySlug === category.slug); const categoryImage = { "beauty-shapewear": { src: "/hero/luxury-beauty-care-bundle.png", alt: "Luxury beauty care bundle collection" }, "mens-grooming": { src: "/hero/premium-mens-grooming-essentials.png", alt: "Premium men's grooming essentials set" } }[category.slug as "beauty-shapewear" | "mens-grooming"]; return <Link className={`category-card category-card-${category.kind}`} href={`/category/${category.slug}`}><div className="category-art"><span className="category-number">0{categories.indexOf(category) + 1}</span>{sample && <ProductArtwork product={sample} imageOverride={categoryImage} />}<span className="category-arrow"><ArrowUpRightIcon size={19} /></span></div><div className="category-copy"><span className="eyebrow">{category.eyebrow}</span><h3>{category.name}</h3><p>{category.description}</p></div></Link>; }
+export function CategoryCard({ category }: { category: (typeof categories)[number] }) { const sample = products.find((product) => product.categorySlug === category.slug); const categoryImage = { "beauty-shapewear": { src: "/hero/luxury-beauty-care-bundle.webp", alt: "Luxury beauty care bundle collection" }, "mens-grooming": { src: "/hero/premium-mens-grooming-essentials.webp", alt: "Premium men's grooming essentials set" } }[category.slug as "beauty-shapewear" | "mens-grooming"]; return <Link className={`category-card category-card-${category.kind}`} href={`/category/${category.slug}`}><div className="category-art"><span className="category-number">0{categories.indexOf(category) + 1}</span>{sample && <ProductArtwork product={sample} imageOverride={categoryImage} />}<span className="category-arrow"><ArrowUpRightIcon size={19} /></span></div><div className="category-copy"><span className="eyebrow">{category.eyebrow}</span><h3>{category.name}</h3><p>{category.description}</p></div></Link>; }
 
 export function TrustStrip() { return <div className="trust-strip"><div className="trust-item"><TruckIcon /><div><strong>Nationwide delivery</strong><span>From Abuja to your door</span></div></div><div className="trust-item"><ShieldIcon /><div><strong>Thoughtful sourcing</strong><span>Clear, considered product details</span></div></div><div className="trust-item"><SparkleIcon /><div><strong>Made for real life</strong><span>Useful finds, beautifully edited</span></div></div></div>; }
 

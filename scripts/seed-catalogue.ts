@@ -65,6 +65,7 @@ const bundleComponentsById: Record<string, string[]> = {
   HC009: ["HC001", "HC003", "HC004", "HC005", "HC006", "HC007"],
   BP013: ["BP001", "BP002", "BP003", "BP004", "BP005", "BP006", "BP009", "BP010", "BP011"],
   KP012: ["KP001", "KP002", "KP003", "KP004", "KP006", "KP007", "KP008", "KP009", "KP010", "KP011"],
+  MG013: ["MG001", "MG002", "MG003", "MG004", "MG005", "MG006", "MG007", "MG008", "MG009", "MG010", "MG011", "MG012"],
 };
 
 for (const [bundleId, componentIds] of Object.entries(bundleComponentsById)) {
