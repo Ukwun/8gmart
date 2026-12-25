@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "tsx --test src/lib/server/suppliers/supplier-framework.test.ts src/lib/catalogue-spec.test.ts",
+    "test": "tsx --test src/lib/server/suppliers/supplier-framework.test.ts src/lib/catalogue-spec.test.ts src/lib/marketplace-preferences.test.ts",
     "seed:dev": "node --env-file=.env.local scripts/seed-dev.mjs",
     "seed:catalogue": "tsx --env-file=.env.local scripts/seed-catalogue.ts"
   },

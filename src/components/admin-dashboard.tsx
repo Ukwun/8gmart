@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { BrandLogo } from "@/components/brand-logo";
 import type { AdminDashboardData, AdminMetric } from "@/lib/server/admin-dashboard";
 
 const navGroups = [
@@ -15,7 +16,10 @@ export function AdminShell({ children, email, role }: { children: React.ReactNod
   const pathname = usePathname();
   return <div className="admin-shell">
     <aside className="admin-sidebar">
-      <div className="admin-brand"><span>8G</span> Mart <small>OPERATIONS</small></div>
+      <div className="admin-brand" aria-label="8G Mart operations">
+        <BrandLogo className="admin-brand-logo" sizes="56px" />
+        <span className="admin-brand-copy">Mart<small>OPERATIONS</small></span>
+      </div>
       <div className="admin-user"><div className="admin-avatar">{email.slice(0, 1).toUpperCase()}</div><div><strong>{email}</strong><span>{role}</span></div></div>
       <nav className="admin-nav">{navGroups.map((group) => <div className="admin-nav-group" key={group.label}><span className="admin-nav-label">{group.label}</span>{group.items.map((item) => <Link className={pathname === item.href || (item.href !== "/admin" && pathname.startsWith(item.href)) ? "is-active" : ""} href={item.href} key={item.href}><i>{item.icon}</i>{item.label}</Link>)}</div>)}</nav>
       <Link href="/" className="admin-store-link">← View storefront</Link>
