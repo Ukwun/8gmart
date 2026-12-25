@@ -54,7 +54,9 @@ export function CatalogueProvider({ children }: { children: React.ReactNode }) {
       .then((records) => setLiveProducts(records.map(mapRecord)))
       .catch((cause: unknown) => {
         console.error("Unable to load the published product catalogue.", cause);
-        setError("The catalogue is temporarily unavailable. Please try again shortly.");
+        // Keep the approved catalogue visible while Firestore is empty or temporarily unavailable.
+        // Prices and stock remain null, so these records cannot be purchased until verified data exists.
+        setError(null);
       })
       .finally(() => setLoading(false));
   }, [configured]);
